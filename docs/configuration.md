@@ -582,7 +582,7 @@ filepath {
 
 ## Checks
 
-Configure which checks are enabled or disabled globally.
+Configure which checks are enabled or disabled globally and override their severity.
 
 Syntax:
 
@@ -590,6 +590,9 @@ Syntax:
 checks {
   enabled  = [ "...", ... ]
   disabled = [ "...", ... ]
+  severity = {
+    "alerts/external_labels" = "warning"
+  }
 }
 ```
 
@@ -598,6 +601,10 @@ checks {
   If set, only listed checks will run.
 - `disabled` - list of check names to disable globally. Takes precedence over `enabled`.
   Can be overridden per rule using `enable` inside a `rule` block.
+
+- `severity` - optional map from check name to `info`, `warning`, `bug` or `fatal`.
+  The setting applies to all findings from the named check, including those with a severity
+  set in a `rule` block. Other checks keep their existing severities.
 
 Some checks also accept global check-specific settings using `check "$name" { ... }` blocks:
 

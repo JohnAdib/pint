@@ -18,6 +18,17 @@ func TestChecksSettings(t *testing.T) {
 
 	testCases := []testCaseT{
 		{
+			conf: Checks{Severity: map[string]string{"alerts/external_labels": "warning"}},
+		},
+		{
+			conf: Checks{Severity: map[string]string{"foo": "warning"}},
+			err:  errors.New("unknown check name foo"),
+		},
+		{
+			conf: Checks{Severity: map[string]string{"alerts/external_labels": "low"}},
+			err:  errors.New("alerts/external_labels: unknown severity: low"),
+		},
+		{
 			conf: Checks{},
 		},
 		{

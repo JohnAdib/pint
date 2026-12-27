@@ -112,6 +112,9 @@ func checkRules(ctx context.Context, workers int, isOffline bool, gen *config.Pr
 	wg.Wait()
 
 	for _, result := range reports {
+		if severity, ok := cfg.Checks.Severity[result.Problem.Reporter]; ok {
+			result.Problem.Severity, _ = checks.ParseSeverity(severity)
+		}
 		summary.Report(result)
 	}
 	summary.Duration = time.Since(start)

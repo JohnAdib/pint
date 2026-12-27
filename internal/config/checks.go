@@ -8,8 +8,9 @@ import (
 )
 
 type Checks struct {
-	Enabled  []string `hcl:"enabled,optional" json:"enabled,omitempty"`
-	Disabled []string `hcl:"disabled,optional" json:"disabled,omitempty"`
+	Severity map[string]string `hcl:"severity,optional" json:"severity,omitempty"`
+	Enabled  []string          `hcl:"enabled,optional" json:"enabled,omitempty"`
+	Disabled []string          `hcl:"disabled,optional" json:"disabled,omitempty"`
 }
 
 func (c Checks) validate() error {
@@ -21,6 +22,15 @@ func (c Checks) validate() error {
 	for _, name := range c.Disabled {
 		if err := validateCheckName(name); err != nil {
 			return err
+		}
+	}
+
+	for name, severity := range c.Severity {
+		if err := validateCheckName(name); err != nil {
+			return err
+		}
+		if _, err := checks.ParseSeverity(severity); err != nil {
+			return fmt.Errorf("%s: %w", name, err)
 		}
 	}
 
